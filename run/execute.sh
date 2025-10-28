@@ -97,7 +97,11 @@ if [[ "$action" != "build" ]]; then
   echo "🔍 Debug: Raw derivation output:"
   echo "$drv_output"
   echo ""
-  echo "🔍 Debug: Parsing output path with jq"
+  echo "🔍 Debug: Extracting outputs section with jq"
+  echo "🔍 Debug: Outputs context:"
+  echo "$drv_output" | jq '.[].outputs'
+  echo ""
+  echo "🔍 Debug: Parsing output path with jq -r '.[].outputs.out.path'"
   out="$(echo "$drv_output" | jq -r '.[].outputs.out.path')"
   echo "🔍 Debug: out=$out"
   echo ""
