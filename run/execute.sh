@@ -3,6 +3,10 @@
 set -e
 set -o pipefail
 
+echo "🔍 Debug: === System Info ==="
+nix --version
+echo ""
+
 echo "🔍 Debug: === Initial Variables ==="
 #shellcheck disable=SC2154
 echo "🔍 Debug: DRV_IMPORT_FROM_DISCOVERY=$DRV_IMPORT_FROM_DISCOVERY"
@@ -88,7 +92,13 @@ if [[ "$action" != "build" ]]; then
   echo ""
 
   echo "🔍 Debug: === Getting Output Path ==="
-  out="$(nix derivation show "$actionDrv^out" | jq -r '.[].outputs.out.path')"
+  echo "🔍 Debug: Running: nix derivation show \"$actionDrv^out\""
+  drv_output="$(nix derivation show "$actionDrv^out")"
+  echo "🔍 Debug: Raw derivation output:"
+  echo "$drv_output"
+  echo ""
+  echo "🔍 Debug: Parsing output path with jq"
+  out="$(echo "$drv_output" | jq -r '.[].outputs.out.path')"
   echo "🔍 Debug: out=$out"
   echo ""
 
